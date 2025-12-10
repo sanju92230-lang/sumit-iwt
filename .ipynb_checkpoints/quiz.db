@@ -1,0 +1,4 @@
+{"type": "base", "prompt": "2 + 2?", "answer": "4"}
+{"type": "tf", "prompt": "Sky is blue", "answer": true}
+{"type": "base", "prompt": "2 + 2?", "answer": "4"}
+{"type": "tf", "prompt": "Sky is blue", "answer": true}

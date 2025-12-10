@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Sibling Selector Example</title>
+  <style>
+    
+    h3 ~ p {
+      font-style: italic;
+      border-left: 4px solid teal;
+      padding-left: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Before First h3</h2>
+  <p>This paragraph is before h3 → not styled.</p>
+
+  <h3>Heading 1 (h3)</h3>
+  <p>Paragraph 1 after Heading 1 → styled.</p>
+  <p>Paragraph 2 after Heading 1 → styled.</p>
+  <p>Paragraph 3 after Heading 1 → styled.</p>
+
+  <h2>Between h3 headings</h2>
+  <p>This paragraph is between h3 headings → not styled.</p>
+
+  <h3>Heading 2 (h3)</h3>
+  <p>Paragraph 1 after Heading 2 → styled.</p>
+  <p>Paragraph 2 after Heading 2 → styled.</p>
+
+  <h2>After Second h3</h2>
+  <p>This paragraph is after an h2, not an h3 → not styled.</p>
+
+
+</body>
+</html>

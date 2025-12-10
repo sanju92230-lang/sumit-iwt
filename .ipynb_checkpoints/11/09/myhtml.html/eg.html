@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Currency Converter</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the gradient and general aesthetics */
+        :root {
+            --primary-blue: #3b82f6;
+            --secondary-purple: #9333ea;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+
+        .calc-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .calc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 35px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .convert-button {
+            background: linear-gradient(45deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            transition: all 0.3s ease;
+        }
+
+        .convert-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(71, 10, 163, 0.3);
+        }
+
+        /* Focus styles for inputs/selects */
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div id="app-container" class="w-full max-w-2xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold gradient-text sm:text-5xl">Global Finance Hub</h1>
+            <p class="text-gray-500 mt-2 text-lg">Real-time conversions, secure access.</p>
+        </header>
+
+        <!-- Login/Status Bar -->
+        <div id="auth-status" class="bg-white p-3 rounded-t-xl border-t-4 border-b border-blue-500 shadow-lg mb-2 flex justify-between items-center text-sm sm:text-base">
+            <span id="auth-message" class="font-semibold text-gray-700">Checking Sign-In Status...</span>
+            <span id="user-id-display" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-mono hidden"></span>
+        </div>
+
+        <!-- Currency Calculator Card -->
+        <div id="calculator-card" class="calc-card p-6 sm:p-10 rounded-b-xl rounded-t-none">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-3">Currency Conversion</h2>
+
+            <!-- Conversion Inputs -->
+            <div class="space-y-6">
+                <!-- Amount Input -->
+                <div>
+                    <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">Amount to Convert</label>
+                    <input type="number" id="amount" value="100" min="0" step="0.01" class="w-full p-3 border border-gray-300 rounded-lg text-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out" placeholder="Enter amount">
+                </div>
+
+                <!-- Currency Selectors (From/To) -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 items-center">
+                    <div>
+                        <label for="from-currency" class="block text-sm font-medium text-gray-700 mb-2">From Currency</label>
+                        <select id="from-currency" class="w-full p-3 border border-gray-300 rounded-lg text-lg appearance-none bg-white focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="flex justify-center sm:block sm:text-center pt-2 sm:pt-6">
+                        <button id="swap-button" title="Swap Currencies" class="text-gray-500 hover:text-blue-600 transition duration-150 ease-in-out p-2 rounded-full hover:bg-gray-100">
+                            <!-- SVG Swap Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="to-currency" class="block text-sm font-medium text-gray-700 mb-2">To Currency</label>
+                        <select id="to-currency" class="w-full p-3 border border-gray-300 rounded-lg text-lg appearance-none bg-white focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Convert Button -->
+                <div>
+                    <button id="convert-button" class="convert-button w-full text-white font-bold py-3 mt-4 rounded-lg shadow-lg hover:shadow-xl transition duration-150 ease-in-out transform">
+                        Convert Currency
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Display -->
+            <div id="result-container" class="mt-8 p-5 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+                <p class="text-sm font-medium text-blue-800">Conversion Result</p>
+                <p id="result-text" class="text-3xl font-extrabold text-blue-900 mt-1">0.00</p>
+                <p id="rate-text" class="text-xs text-gray-500 mt-2">Exchange rate data is mocked.</p>
+            </div>
+            
+            <!-- Message Box for errors/info -->
+            <div id="message-box" class="mt-4 hidden p-3 rounded-lg text-sm" role="alert"></div>
+        </div>
+    </div>
+
+
+    <!-- Firebase Initialization and Currency Logic -->
+    <script type="module">
+        // Import necessary Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Setting up Firebase Logging for easier debugging
+        setLogLevel('Debug');
+
+        // --- GLOBAL VARIABLES (Provided by Canvas Environment) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof _firebase_config !== 'undefined' ? JSON.parse(_firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let auth = null;
+        let userId = null;
+        let isAuthReady = false;
+        
+        // --- DOM Elements ---
+        const amountInput = document.getElementById('amount');
+        const fromCurrencySelect = document.getElementById('from-currency');
+        const toCurrencySelect = document.getElementById('to-currency');
+        const swapButton = document.getElementById('swap-button');
+        const convertButton = document.getElementById('convert-button');
+        const resultText = document.getElementById('result-text');
+        const rateText = document.getElementById('rate-text');
+        const authMessage = document.getElementById('auth-message');
+        const userIdDisplay = document.getElementById('user-id-display');
+        const messageBox = document.getElementById('message-box');
+
+        // --- Mock Exchange Rates (USD as Base) ---
+        // This is a static, mock data set. Real app would use an API.
+        const exchangeRates = {
+            'USD': 1.00,
+            'EUR': 0.93,
+            'GBP': 0.81,
+            'JPY': 155.00,
+            'INR': 83.50
+        };
+
+        const CURRENCIES = Object.keys(exchangeRates);
+
+        // --- Helper Functions ---
+
+        /**
+         * Shows a custom message box instead of using alert().
+         * @param {string} message - The message to display.
+         * @param {string} type - 'success', 'error', or 'info'.
+         */
+        function showMessage(message, type = 'info') {
+            messageBox.textContent = message;
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800');
+
+            if (type === 'error') {
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+            } else if (type === 'success') {
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                messageBox.classList.add('bg-blue-100', 'text-blue-800');
+            }
+            messageBox.classList.remove('hidden');
+        }
+
+        // --- Firebase/Auth Setup ---
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase config is missing.");
+                authMessage.textContent = "Error: Firebase configuration missing.";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // 1. Handle Sign-in
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                    console.log("Signed in with custom token.");
+                } else {
+                    await signInAnonymously(auth);
+                    console.log("Signed in anonymously.");
+                }
+
+                // 2. Auth State Listener
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        isAuthReady = true;
+                        authMessage.textContent = "Signed In. Currency Hub Ready.";
+                        userIdDisplay.textContent = User ID: ${userId};
+                        userIdDisplay.classList.remove('hidden');
+                        loadUserPreferences(); // Load prefs once authenticated
+                    } else {
+                        // User is signed out (shouldn't happen with anonymous/custom token in this env)
+                        authMessage.textContent = "Please wait for sign-in...";
+                        userIdDisplay.classList.add('hidden');
+                        isAuthReady = true; // Mark as ready even if anonymous
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization or Auth Error:", error);
+                authMessage.textContent = Sign-In Error: ${error.code};
+                showMessage(Sign-In failed: ${error.message}, 'error');
+                isAuthReady = true;
+            }
+        }
+
+        // --- Firestore Data Functions ---
+
+        const USER_PREFS_COLLECTION = 'user-settings';
+
+        /**
+         * Saves the user's current currency selections to Firestore.
+         */
+        async function saveUserPreferences() {
+            if (!isAuthReady || !userId || !db) return;
+            
+            const prefsRef = doc(db, 'artifacts', appId, 'users', userId, USER_PREFS_COLLECTION, 'currency');
+            const data = {
+                from: fromCurrencySelect.value,
+                to: toCurrencySelect.value,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                await setDoc(prefsRef, data);
+                console.log("User preferences saved.");
+            } catch (error) {
+                console.error("Error saving preferences:", error);
+                // No message box, as this is a background save.
+            }
+        }
+
+        /**
+         * Loads the user's last saved currency selections from Firestore.
+         */
+        async function loadUserPreferences() {
+            if (!isAuthReady || !userId || !db) return;
+
+            const prefsRef = doc(db, 'artifacts', appId, 'users', userId, USER_PREFS_COLLECTION, 'currency');
+            
+            try {
+                const docSnap = await getDoc(prefsRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (CURRENCIES.includes(data.from) && CURRENCIES.includes(data.to)) {
+                        fromCurrencySelect.value = data.from;
+                        toCurrencySelect.value = data.to;
+                        showMessage(Loaded last conversion: ${data.from} to ${data.to}, 'info');
+                        // Run conversion immediately after loading prefs
+                        convertCurrency(); 
+                    }
+                } else {
+                    // If no data exists, run conversion with default values
+                    convertCurrency(); 
+                }
+            } catch (error) {
+                console.error("Error loading preferences:", error);
+                showMessage("Could not load saved preferences.", 'error');
+                convertCurrency(); // Fallback to conversion
+            }
+        }
+        
+        // --- Core Conversion Logic ---
+
+        /**
+         * Calculates the currency conversion based on mock rates.
+         */
+        function convertCurrency() {
+            const amount = parseFloat(amountInput.value);
+            const from = fromCurrencySelect.value;
+            const to = toCurrencySelect.value;
+
+            if (isNaN(amount) || amount <= 0) {
+                resultText.textContent = "Invalid Amount";
+                rateText.textContent = "Please enter a positive number.";
+                showMessage("Please enter a valid amount.", 'error');
+                return;
+            }
+
+            if (!exchangeRates[from] || !exchangeRates[to]) {
+                resultText.textContent = "Error";
+                rateText.textContent = "Unsupported currency selected.";
+                return;
+            }
+
+            // Conversion formula: (Amount / Rate_From) * Rate_To
+            // Use USD as the intermediary base currency
+            const rateFromUSD = 1.0 / exchangeRates[from];
+            const rateToUSD = exchangeRates[to];
+            
+            const exchangeRate = rateFromUSD * rateToUSD;
+            const result = amount * exchangeRate;
+
+            const formattedResult = result.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            const rateDisplay = 1 ${from} = ${exchangeRate.toFixed(4)} ${to};
+
+            resultText.textContent = formattedResult;
+            rateText.textContent = rateDisplay;
+            
+            // Save the new selections after a successful conversion
+            saveUserPreferences();
+        }
+
+        /**
+         * Populates the dropdowns with available currencies.
+         */
+        function populateCurrencies() {
+            const optionsHtml = CURRENCIES.map(code => 
+                <option value="${code}">${code} - ${getCurrencyName(code)}</option>
+            ).join('');
+
+            fromCurrencySelect.innerHTML = optionsHtml;
+            toCurrencySelect.innerHTML = optionsHtml;
+            
+            // Set initial defaults if preferences aren't loaded later
+            fromCurrencySelect.value = 'USD';
+            toCurrencySelect.value = 'EUR';
+        }
+        
+        /**
+         * Gets a descriptive name for the currency code.
+         */
+        function getCurrencyName(code) {
+            switch (code) {
+                case 'USD': return 'US Dollar';
+                case 'EUR': return 'Euro';
+                case 'GBP': return 'British Pound';
+                case 'JPY': return 'Japanese Yen';
+                case 'INR': return 'Indian Rupee';
+                default: return 'Unknown';
+            }
+        }
+        
+        /**
+         * Swaps the values of the 'From' and 'To' selectors.
+         */
+        function swapCurrencies() {
+            const temp = fromCurrencySelect.value;
+            fromCurrencySelect.value = toCurrencySelect.value;
+            toCurrencySelect.value = temp;
+            convertCurrency(); // Recalculate after swap
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCurrencies();
+            
+            // Initialize Firebase and Authentication
+            initializeFirebase();
+
+            // Setup Event Listeners
+            convertButton.addEventListener('click', convertCurrency);
+            swapButton.addEventListener('click', swapCurrencies);
+            amountInput.addEventListener('input', () => {
+                // Clear any error messages when user starts typing
+                messageBox.classList.add('hidden');
+            });
+            
+            // Also convert on selection change
+            fromCurrencySelect.addEventListener('change', convertCurrency);
+            toCurrencySelect.addEventListener('change', convertCurrency);
+        });
+
+    </script>
+</body>
+</html>

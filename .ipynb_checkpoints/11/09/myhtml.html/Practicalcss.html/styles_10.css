@@ -1,0 +1,33 @@
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: violet;
+  margin: 10px;
+}
+
+h1 {
+  color: lightcoral;
+  text-align: center;
+}
+
+p {
+  color: black;
+  font-size: 18px;
+  padding: 10px;
+  background-color:gray;
+  border: 5px solid beige;
+}
+
+.h {
+  background-color: orange;
+  font-weight: bold;
+  padding: 10px;
+  border: 5px solid :yellow;
+}
+
+.i {
+  background-color: brown;
+  border: 5px solid purple;
+  color: white;
+  padding:15px;
+}

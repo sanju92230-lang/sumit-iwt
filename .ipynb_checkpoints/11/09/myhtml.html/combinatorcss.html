@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Nested List with 4 Combinators</title>
+  <style>
+
+    ul li {
+      font-family: Arial, sans-serif;
+      margin: 6px 0;
+      color: black;
+    }
+
+    
+    ul > li {
+      font-weight: 700;
+    }
+                                                                                                                                                                                                                                                                                                                                                                                                                              
+
+    li + li {
+      text-decoration: underline;
+    }
+
+    .group-start ~ li {
+      color: blue; 
+      font-style: italic;
+    }
+
+    ul ul > li {
+      font-weight: 400;   
+      margin-left: 18px;
+    }
+
+    
+    .box {
+      width: 420px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Shopping List (Nested) — Combinator Demo</h3>
+
+    <ul>
+      <li class="group-start">Bikes
+        <ul>
+          <li>Kawasaki</li>
+          <li>Ducati</li>
+          <li>BMW</li>
+        </ul>
+      </li>
+
+      <li>Cars
+        <ul>
+          <li>Jaguar</li>
+          <li>Lamborghini</li>
+        <li>Land Rover</li>

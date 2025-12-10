@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Child Selector Example</title>
+  <style>
+    
+    ul > li {
+      background-color:plum;
+      padding: 5px;
+      margin: 3px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Example of Child Selector (ul > li)</h2>
+
+  
+  <ul>
+    <li>Item 1 (direct child)</li>
+    <li>Item 2 (direct child)
+      
+      <ul>
+        <li>Sub-item 2.1 (nested child, NOT styled)</li>
+        <li>Sub-item 2.2 (nested child, NOT styled)</li>
+      </ul>
+    </li>
+    <li>Item 3 (direct child)</li>
+  </ul>
+
+</body>
+</html>

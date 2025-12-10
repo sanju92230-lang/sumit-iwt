@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descendant Selector Eg</title>
+  <style>
+    
+    div p {
+      color: blue;   
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  
+  <h2>Example of Descendant Selector</h2>
+
+  
+  <div>
+    <p>This is a paragraph inside a div.</p>
+    <p>Another paragraph inside the same div.</p>
+
+    
+    <article>
+      <p>This is a nested paragraph inside div → article.</p>
+    </article>
+
+    <div>
+      <article>
+        <p>This is a deeply nested paragraph inside div → div → article.</p>
+      </article>
+    </div>
+  </div>
+
+  
+  <section>
+    <p>This is a paragraph inside a section (NOT styled).</p>
+    <p>Another section paragraph (NOT styled).</p>
+  </section>
+
+</body>
+</html>

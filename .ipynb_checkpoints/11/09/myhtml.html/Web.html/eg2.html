@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    import Image from 'next/image'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+
+// Next.js single-file page (pages/index.js)
+// Tailwind CSS required. Install: `npm install framer-motion`
+// If using external images (unsplash), add the domain(s) to next.config.js under images.domains.
+
+export const metadata = {
+  title: 'Orix Studio — Next.js — Custom',
+  description: 'Design partner for founders — Next.js landing inspired by the provided site, redesigned and extended.',
+}
+
+const COLOR = {
+  primary: 'from-indigo-600 to-cyan-500',
+  accent: 'text-emerald-500',
+  muted: 'text-slate-600',
+}
+
+const projects = [
+  {
+    id: 'kenko',
+    title: 'Kenko Health',
+    role: 'Product Design • Onboarding',
+    img: 'https://images.unsplash.com/photo-1526256262350-7da7584cf5eb',
+    summary: 'Improved onboarding conversion from 8% → 24% in 6 weeks through flows and microcopy iterations.'
+  },
+  {
+    id: 'lumen',
+    title: 'Lumen Analytics',
+    role: 'Web App • Dashboard',
+    img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4',
+    summary: 'Brought clarity to complex metrics with a modular dashboard and refreshed visual language.'
+  },
+  {
+    id: 'harbor',
+    title: 'Harbor Finance',
+    role: 'Branding • Website',
+    img: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231',
+    summary: 'New brand identity and marketing site that raised investor interest for seed round.'
+  },
+  {
+    id: 'sprout',
+    title: 'Sprout Mobile',
+    role: 'Mobile UX • Prototyping',
+    img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4',
+    summary: 'Rapid prototype tested with users; validation led to a 2-month dev sprint.'
+  },
+  {
+    id: 'atlas',
+    title: 'Atlas Platform',
+    role: 'Platform • Design Systems',
+    img: 'https://images.unsplash.com/photo-1545239351-1141bd82e8a6',
+    summary: 'Built a component system and tokens to speed up cross-team delivery.'
+  },
+  {
+    id: 'nova',
+    title: 'Nova AI',
+    role: 'AI UX • Conversational Flows',
+    img: 'https://images.unsplash.com/photo-1555949963-aa79dcee981d',
+    summary: 'Designed safe guardrails and clear affordances for AI-driven suggestions.'
+  }
+]
+
+const services = [
+  { title: 'Product Design', desc: 'UX/UI, prototypes, and design systems' },
+  { title: 'Brand & Identity', desc: 'Naming, identity, and scalable visual language' },
+  { title: 'Web & Frontend', desc: 'Next.js marketing sites and complex webapps' },
+  { title: 'AI UX', desc: 'Interfaces and flows for AI-first features' },
+]
+
+export default function Home() {
+  return (
+    <div className="min-h-screen font-inter bg-gradient-to-b via-white from-slate-50 to-slate-100 text-slate-900">
+      {/* Top nav */}
+      <header className="sticky top-0 z-50 backdrop-blur bg-white/60 border-b border-slate-200">
+        <nav className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-tr bg-clip-text text-transparent bg-[linear-gradient(45deg,#6366f1,#06b6d4)] flex items-center justify-center font-bold">OS</div>
+            <div className="hidden sm:block">
+              <span className="text-lg font-semibold">Orix<span className="text-indigo-600">Studio</span></span>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center gap-6 text-sm text-slate-700">
+            <a href="#work" className="hover:text-slate-900">Work</a>
+            <a href="#services" className="hover:text-slate-900">Services</a>
+            <a href="#process" className="hover:text-slate-900">Process</a>
+            <Link href="#contact"><a className="px-3 py-1.5 bg-indigo-600 text-white rounded-md">Book a call</a></Link>
+          </div>
+          <div className="md:hidden">
+            <button aria-label="open menu" className="text-slate-700">Menu</button>
+          </div>
+        </nav>
+      </header>
+
+      {/* HERO */}
+      <main>
+        <section className="py-20">
+          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
+              <p className="inline-flex items-center gap-2 text-xs font-medium uppercase text-indigo-600">Design • Strategy • AI</p>
+              <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">Design partner for founders shipping fast — built with clarity & craft.</h1>
+              <p className="mt-6 text-slate-700 max-w-xl">We help seed to growth-stage startups design products and brands that scale — predictable timelines, transparent pricing, and rapid iteration.</p>
+
+              <div className="mt-8 flex gap-3">
+                <a href="#contact" className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r text-white rounded-md shadow-sm from-indigo-600 to-cyan-500">Get started</a>
+                <a href="#work" className="inline-flex items-center gap-2 px-5 py-3 border border-slate-200 rounded-md text-slate-700">See work</a>
+              </div>
+
+              <div className="mt-8 text-sm text-slate-600">Trusted by <strong className="text-slate-900">120+</strong> startups and investors.</div>
+            </motion.div>
+
+            <motion.div initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7 }} className="relative flex justify-center">
+              <div className="w-full max-w-md rounded-3xl shadow-2xl overflow-hidden ring-1 ring-slate-100 bg-white">
+                <Image src={projects[0].img + '?auto=format&fit=crop&w=1200&q=80'} alt={projects[0].title} width={1200} height={720} className="object-cover w-full h-72" />
+                <div className="p-4">
+                  <div className="text-sm text-slate-500">Featured project</div>
+                  <div className="mt-2 font-semibold">{projects[0].title} — {projects[0].role}</div>
+                  <div className="mt-2 text-sm text-slate-600">{projects[0].summary}</div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="py-12">
+          <div className="max-w-7xl mx-auto px-6">
+            <h3 className="text-sm text-indigo-600 font-semibold">What we do</h3>
+            <h2 className="mt-2 text-2xl font-bold">Services crafted for fast-moving teams</h2>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {services.map((s) => (
+                <motion.div key={s.title} whileHover={{ y: -6 }} className="p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                  <div className="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 font-semibold">{s.title[0]}</div>
+                  <h4 className="mt-3 font-semibold">{s.title}</h4>
+                  <p className="mt-2 text-sm text-slate-600">{s.desc}</p>
+                  <div className="mt-4 text-sm text-indigo-600">Learn more →</div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WORK GRID */}
+        <section id="work" className="py-12 bg-slate-50">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-sm text-indigo-600 font-semibold">Our Projects</h3>
+                <h2 className="mt-1 text-2xl font-bold">Selected work</h2>
+              </div>
+              <a href="#" className="text-sm text-slate-700">View all projects →</a>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((p) => (
+                <motion.a key={p.id} href={`#${p.id}`} whileHover={{ scale: 1.02 }} className="block rounded-xl overflow-hidden bg-white border border-slate-100 shadow-sm">
+                  <div className="w-full h-48 bg-slate-200 relative">
+                    <Image src={p.img + '?auto=format&fit=crop&w=1200&q=80'} alt={p.title} fill className="object-cover" />
+                  </div>
+                  <div className="p-4">
+                    <div className="text-xs text-slate-500">{p.role}</div>
+                    <div className="mt-1 font-semibold">{p.title}</div>
+                    <div className="mt-2 text-sm text-slate-600">{p.summary}</div>
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PROCESS */}
+        <section id="process" className="py-14">
+          <div className="max-w-4xl mx-auto px-6 text-center">
+            <h3 className="text-sm text-indigo-600 font-semibold">Our process</h3>
+            <h2 className="mt-2 text-2xl font-bold">Fast, predictable, and founder-friendly</h2>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                <div className="text-3xl font-bold text-indigo-600">1</div>
+                <h4 className="mt-3 font-semibold">Discovery</h4>
+                <p className="mt-2 text-sm text-slate-600">Product audit, interviews, and success metrics.</p>
+              </div>
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                <div className="text-3xl font-bold text-indigo-600">2</div>
+                <h4 className="mt-3 font-semibold">Design & Iterate</h4>
+                <p className="mt-2 text-sm text-slate-600">Wireframes, prototypes and usability testing.</p>
+              </div>
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                <div className="text-3xl font-bold text-indigo-600">3</div>
+                <h4 className="mt-3 font-semibold">Handoff & Growth</h4>
+                <p className="mt-2 text-sm text-slate-600">Handoff, design systems, and growth experiments.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRICING TEASER */}
+        <section id="pricing" className="py-14 bg-gradient-to-r from-indigo-50 to-cyan-50">
+          <div className="max-w-4xl mx-auto px-6 text-center">
+            <h3 className="text-sm text-indigo-600 font-semibold">Transparent pricing</h3>
+            <h2 className="mt-2 text-2xl font-bold">Simple bundles for predictable outcomes</h2>
+            <p className="mt-4 text-slate-600">Fixed-scope packages for early-stage MVPs and fast redesigns. Custom quotes for long-term partnerships.</p>
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 text-left">
+                <div className="text-xs text-slate-500">Starter</div>
+                <div className="mt-2 text-2xl font-bold">$4,500</div>
+                <div className="mt-2 text-sm text-slate-600">Landing page or simple MVP</div>
+              </div>
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 text-left shadow-lg">
+                <div className="text-xs text-slate-500">Growth</div>
+                <div className="mt-2 text-2xl font-bold">$12,000</div>
+                <div className="mt-2 text-sm text-slate-600">Full product design + iterations</div>
+              </div>
+              <div className="p-6 bg-white rounded-2xl border border-slate-100 text-left">
+                <div className="text-xs text-slate-500">Custom</div>
+                <div className="mt-2 text-2xl font-bold">Custom</div>
+                <div className="mt-2 text-sm text-slate-600">Long-term or enterprise engagements</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-14">
+          <div className="max-w-3xl mx-auto px-6">
+            <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8">
+              <h3 className="text-sm text-indigo-600 font-semibold">Work with us</h3>
+              <h2 className="mt-2 text-2xl font-bold">Ready to ship your next product?</h2>
+              <p className="mt-2 text-slate-600">Tell us about your project and we’ll share a proposed timeline and next steps.</p>
+
+              <form className="mt-6 grid grid-cols-1 gap-4" onSubmit={(e)=>{e.preventDefault(); alert('Form submission simulated — replace with API or Vercel serverless function.')}}>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input aria-label="Your name" placeholder="Your name" className="px-4 py-3 border rounded-md" />
+                  <input aria-label="Company" placeholder="Company" className="px-4 py-3 border rounded-md" />
+                </div>
+                <input aria-label="Email" placeholder="Email" className="px-4 py-3 border rounded-md" />
+                <textarea aria-label="Message" placeholder="A few details about what you're building" rows={4} className="px-4 py-3 border rounded-md" />
+
+                <div className="flex items-center justify-between mt-2">
+                  <div className="text-sm text-slate-500">Or book a 30-min call — <a href="#" className="text-indigo-600">calendar</a></div>
+                  <button type="submit" className="px-5 py-3 bg-indigo-600 text-white rounded-md">Send message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="mt-12 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold">OS</div>
+            <div>
+              <div className="font-semibold">Orix Studio</div>
+              <div className="text-sm text-slate-500">Design partner for founders</div>
+            </div>
+          </div>
+          <div className="text-sm text-slate-500">© {new Date().getFullYear()} Orix Studio — Built with care</div>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+</body>
+</html>
